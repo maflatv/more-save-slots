@@ -12,3 +12,6 @@ workshop/proposals/
 workshop/elecciones.json
 workshop/workshop.json
 tools/elegir_publicacion.py
+
+# Research on the game executable (includes a memory dump): never publish it
+vanilla/analisis/

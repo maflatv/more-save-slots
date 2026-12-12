@@ -1,93 +1,81 @@
-# More Save Slots (antes "Más Ranuras")
+# More Save Slots
 
-Mod nativo para REPENTOGON (`zhlMoreSaveSlots.dll`). Añade páginas de partidas al menú de selección: hasta 9 archivos con una misma cuenta de Steam.
+Mod para **The Binding of Isaac: Repentance+** que da a cada una de las 3 ranuras **tres archivos de partida**: 9 archivos con una sola cuenta de Steam. **No necesita REPENTOGON.**
 
-- **Página 1 (FILE 1-3):** las ranuras de siempre, con Steam Cloud si está activado.
-- **Páginas 2 y 3 (FILE 4-6 y 7-9):** solo locales. Nunca se escriben en la nube.
+- En el menú de partidas, pulsa **Q / E** para cambiar el archivo de la ranura seleccionada (**LB / RB** con mando).
+- El primer archivo de cada ranura (**ORIGINAL**) es el de siempre, en Steam Cloud si lo usas.
+- **COPY 2** y **COPY 3** se guardan solo en este PC, nunca en Steam Cloud.
 
-## Controles (menú de partidas)
+Funciona con la versión de Steam **v1.9.7.20** en Windows.
 
-| Acción | Resultado |
-|---|---|
-| ▶ en el archivo 3 | Página siguiente, con deslizamiento |
-| ▶ en el archivo 3 de la última página | Selecciona la pestaña **+** |
-| Confirmar en **+** | Añade una página (máximo 3) |
-| ◀ en el archivo 1 | Página anterior |
-| LB / RB | Página anterior / siguiente |
+## Instalación
 
-El menú recuerda la última página usada. La configuración está en `Repentogon/more_save_slots.ini`, dentro de la carpeta de partidas.
+1. Descarga **`MoreSaveSlotsInstaller.exe`** de la [última versión](https://github.com/maflatv/more-save-slots/releases/latest).
+2. Cierra el juego, abre el instalador, deja marcada la carpeta del juego y pulsa **Install / Update**. Antes hace una copia de seguridad de tus partidas.
+3. Abre el juego desde Steam como siempre.
+
+Para quitarlo, abre el instalador otra vez y pulsa **Uninstall**. Desinstalar nunca borra partidas.
+
+**Instalación manual:** copia `dinput8.dll` del zip junto a `isaac-ng.exe`. Para desinstalar, borra ese archivo. Si ya hay un `dinput8.dll`, es de otro mod: no se pueden tener los dos.
+
+## Cómo se usa
+
+En el menú de partidas, cada tarjeta tiene tres pestañas: **ORIGINAL**, **COPY 2** y **COPY 3**. Selecciona una tarjeta y pulsa **Q / E** (o **LB / RB**) para cambiar su archivo. La tarjeta muestra el progreso de ese archivo, y todo lo que hagas con él (jugar, continuar, borrar) solo le afecta a él. La elección se recuerda en cada ranura.
+
+Una copia nueva es una partida vacía: no se copia nada de la original.
+
+## A tener en cuenta
+
+- Cada archivo tiene sus propios desbloqueos, su progreso y su partida en curso.
+- **Los datos que guardan los mods se comparten** entre los tres archivos de una ranura.
+- Steam Cloud no guarda COPY 2 ni COPY 3. Haz tus propias copias de seguridad.
+- Al desinstalar, COPY 2 y COPY 3 siguen en tu PC. Si lo instalas otra vez, vuelven.
+- **Después de una actualización del juego**, puede que el mod no reconozca la versión nueva. Entonces muestra un aviso, no cambia nada y el juego usa tus archivos originales hasta que se actualice el mod.
+- El mando funciona con XInput (mandos de Xbox, u otros mediante Steam Input). Todavía no se ha probado con un mando físico: [cuéntame](https://github.com/maflatv/more-save-slots/issues) lo que veas.
+- No se ha probado el juego online con el mod instalado.
+
+## Configuración
+
+`more_save_slots.ini`, junto a `isaac-ng.exe`:
+
+```ini
+[MoreSaveSlots]
+Slot1=0      ; archivo de la ranura 1: 0 = ORIGINAL, 1 = COPY 2, 2 = COPY 3
+Slot2=0
+Slot3=0
+KeyPrev=81   ; códigos de tecla virtual de Windows, en decimal (81 = Q, 69 = E)
+KeyNext=69
+```
+
+Si algo falla, `more_save_slots.log`, en la misma carpeta, dice qué hizo el mod.
+
+## Si vienes de la 1.x (REPENTOGON)
+
+La 2.0.0 es un mod distinto: funciona **sin** REPENTOGON y no actúa dentro de él. Si juegas con REPENTOGON, quédate en la [1.0.1](https://github.com/maflatv/more-save-slots/releases/tag/v1.0.1). Si pasas a la 2.0.0 y tienes en el PC archivos 4-9 de la 1.x, el instalador muestra **Import my 1.x files…**: marca los que quieras seguir usando y pasan a COPY 2 / COPY 3 (archivo 4 → ranura 1, COPY 2; 5 → ranura 2; 6 → ranura 3; 7-9 → COPY 3). Importar es opcional: un hueco vacío empieza un archivo nuevo, como siempre. Se copian logros, estadísticas y bestiario, no una partida a medias. No se sustituye nada que no marques y confirmes, antes se hace una copia de seguridad y tus archivos 1.x no se modifican. La descarga no incluye ninguna partida guardada.
 
 ## Cómo funciona
 
-El juego, REPENTOGON y los mods siempre ven las ranuras 1-3. Sus tablas internas y los archivos extra de REPENTOGON (`local_gamestateN`) solo admiten esos números, y usar el 4 directamente cerraba el juego.
+El juego carga `dinput8.dll` en lugar del de Windows, y este le reenvía las llamadas. El juego sigue viendo las ranuras 1-3; el mod solo cambia el número en el nombre de los archivos en disco:
 
-Mientras está activa una ranura de las páginas 2-3, el DLL cambia solo el número del nombre del archivo en disco. Lo hace en las funciones de archivos de Windows (`CreateFile`, `DeleteFile`, `MoveFileEx`, `GetFileAttributes`…) de los módulos del juego: `isaac-ng.exe`, `ucrtbase`, `msvcp140` y `zhlREPENTOGON`. Steam y el sistema nunca se tocan.
+| Ranura | ORIGINAL | COPY 2 | COPY 3 |
+|---|---|---|---|
+| 1 | 1 | 4 | 7 |
+| 2 | 2 | 5 | 8 |
+| 3 | 3 | 6 | 9 |
 
-Estos son los archivos que se redirigen:
+Lo hace con `persistentgamedataN`, `gamestateN` y `rerunstateN`, en `Documents\My Games\Binding of Isaac Repentance+`. Mientras hay una copia cargada, apaga el indicador de Steam Cloud del juego; `options.ini` conserva siempre tu ajuste real. No envía ni descarga nada por internet.
 
-- `rgon_persistentgamedataN.dat`, `rep+persistentgamedataN.dat` y sus copias de seguridad
-- `gamestateN.dat`, `rep+rerunstateN.dat`
-- `Repentogon/{EntitySaveStateManagement,ItemPoolManager,VirtualRoomSetManager}/*gamestateN*`
-- `completionmarksN.json`, `achievementsN.json`
-- `data/<mod>/saveN.dat`
+## Compilar
 
-En el menú, con la página 2 o 3 a la vista, "Delete file" borra la ranura de esa página. Al cerrar el juego se descarga la ranura activa antes de que REPENTOGON sincronice las ranuras 1-3 con las de Repentance+.
-
-## Steam Cloud
-
-Con la nube activada (`SteamCloud=1`), las ranuras 1-3 siguen en la nube y las 4-9 son siempre locales.
-
-El motor decide si usa la nube leyendo directamente `OptionsConfig::_enableSteamCloud`. Por eso el mod apaga ese indicador en estos casos:
-
-- mientras hay una ranura 4-9 activa;
-- mientras el menú de partidas muestra la página 2 o 3, porque "Delete file" borra sin cargar la ranura.
-
-Lo vuelve a encender al pasar a la página 1, a una ranura 1-3 o al cerrar. `options.ini` se guarda siempre con el valor real.
-
-Esto se probó con una **nube simulada** (`tools/fake_cloud/`, `zhlFakeCloud.dll`, solo para la copia de pruebas). Dentro del proceso del juego, el DLL sustituye las funciones de archivos de `ISteamRemoteStorage` v016 por una carpeta local, `partidas_pruebas/fake_cloud/`, y apunta cada operación en `more_save_slots.log`. Ninguna operación llega a Steam.
+Requisitos: Build Tools de Visual Studio (MSVC x86 y Windows SDK) y, para el instalador, ".NET desktop build tools".
 
 ```
-tools\fake_cloud\build.bat instalar   (y SteamCloud=1 en options.ini y Repentogon\vanilla_options.ini del perfil de pruebas)
-tools\fake_cloud\build.bat quitar
+vanilla\build.bat              compila vanilla\bin\dinput8.dll
+vanilla\installer\build.bat    compila vanilla\installer\dist\MoreSaveSlotsInstaller.exe con la DLL dentro
 ```
 
-## Logros de online y daily runs
+El resto del repositorio (`src/`, `installer/`, `workshop/`) es el plugin 1.x para REPENTOGON.
 
-Las ranuras 4-9 solo existen con REPENTOGON, y REPENTOGON no deja jugar online. En Repentance+ las daily runs están dentro del modo online, así que estos 6 logros no se pueden conseguir en esas ranuras:
+## Créditos y licencia
 
-| ID | Logro | Cómo se consigue normalmente |
-|---|---|---|
-| 325 | Dedication | 31 daily runs |
-| 336 | The Marathon (Cracked Crown) | Racha de 5 daily runs ganadas |
-| 354 | Broken Modem | 7 daily runs |
-| 638 | Play Online | Jugar online |
-| 639 | Win Online | Ganar online |
-| 640 | Win Online Daily | Ganar una daily online |
-
-Dead God exige todos los logros, así que sin ellos el dibujo de Dead God y el banner de infinito serían imposibles. Por eso el mod los marca en cada ranura 4-9 al cargarla, lo que incluye las nuevas y las que se recrean tras "Delete file".
-
-- Se marcan directamente en los datos, sin `TryUnlock`: no sale aviso en pantalla y no se toca Steam.
-- Las ranuras 1-3 no se tocan.
-
-El dibujo de Dead God y el banner de infinito (`infinity1-3`) no necesitan código. El juego los calcula con las 3 ranuras que carga el menú, y por eso cada página funciona como una tercia independiente.
-
-## Compilar e instalar (copia de pruebas)
-
-```
-build.bat            compila bin\zhlMoreSaveSlots.dll
-build.bat instalar   además lo copia, con sus gráficos, a isaac_repentogon\Repentogon\
-```
-
-Requisitos: Build Tools de VS 18 con MSVC x86, Windows SDK y CMake. Si falta `build\rgon\`, el script dice cómo clonar REPENTOGON en la etiqueta **1.1.3**, contra la que se compila (1.1.2g y 1.1.3a tienen la misma libzhl). El mod tiene que enlazarse contra la `libzhl` de esa misma versión.
-
-Los gráficos (`assets/`) se generan a partir de los recursos del juego:
-
-```
-python tools\make_graphics.py <resources del juego> assets
-```
-
-## Límites conocidos
-
-- Solo funciona con REPENTOGON (v1.9.7.12): versiones 1.1.2g, 1.1.3 y 1.1.3a (comparten las mismas estructuras de libzhl).
-- Los rótulos "FILE 4-9" solo existen en inglés.
-- "Solo local con la nube activada" está comprobado leyendo el código, no en el juego: el perfil de pruebas tiene la nube apagada a propósito.
+Hecho por MaflaTV. The Binding of Isaac es de Edmund McMillen y Nicalis; este mod no incluye ningún archivo del juego. GPL-2.0, ver [LICENSE](LICENSE).

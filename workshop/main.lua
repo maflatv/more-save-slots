@@ -1,32 +1,28 @@
 -- More Save Slots - Workshop companion
--- The save slot pages are added by a native REPENTOGON plugin (zhlMoreSaveSlots.dll), which the Steam
--- Workshop cannot install. This companion only checks that everything is in place and tells the
--- player what is missing.
+-- Only for the 1.x REPENTOGON plugin (zhlMoreSaveSlots.dll), which the Steam Workshop cannot install:
+-- it checks that the plugin is in place and tells the player what is missing.
+-- Version 2.0.0 is a dinput8.dll for the game without REPENTOGON. Lua cannot detect it, so without
+-- REPENTOGON this mod does nothing.
+
+if not REPENTOGON then return end
 
 local mod = RegisterMod("More Save Slots", 1)
 
-local DOWNLOAD_URL = "github.com/maflatv/more-save-slots"
-local REPENTOGON_URL = "repentogon.com"
+local DOWNLOAD_URL = "github.com/maflatv/more-save-slots/releases/tag/v1.0.1"
 
 local function GetProblem()
-	if not REPENTOGON then
-		return {
-			"More Save Slots needs REPENTOGON.",
-			"Install it from " .. REPENTOGON_URL .. ", then install the plugin",
-			"from " .. DOWNLOAD_URL,
-		}
-	end
 	if not MoreSaveSlots then
 		return {
-			"More Save Slots: the plugin is not installed.",
-			"Download the installer from " .. DOWNLOAD_URL,
+			"More Save Slots: the REPENTOGON plugin is not installed.",
+			"Download version 1.0.1 (not 2.0.0) from",
+			DOWNLOAD_URL,
 		}
 	end
 	if not MoreSaveSlots.Active then
 		return {
 			"More Save Slots " .. tostring(MoreSaveSlots.Version) .. " is turned off:",
 			tostring(MoreSaveSlots.Reason),
-			"Check " .. DOWNLOAD_URL .. " for an update.",
+			"Check github.com/maflatv/more-save-slots for an update.",
 		}
 	end
 	return nil
@@ -56,16 +52,14 @@ local function LogStatus()
 	end
 end
 
-if REPENTOGON then
-	-- Main menu warning (the plugin registers its global once the menu is running).
-	mod:AddCallback(ModCallbacks.MC_MAIN_MENU_RENDER, function()
-		LogStatus()
-		local problem = GetProblem()
-		if problem then DrawLines(problem, 4) end
-	end)
-end
+-- Main menu warning (the plugin registers its global once the menu is running).
+mod:AddCallback(ModCallbacks.MC_MAIN_MENU_RENDER, function()
+	LogStatus()
+	local problem = GetProblem()
+	if problem then DrawLines(problem, 4) end
+end)
 
--- Without REPENTOGON there is no main menu callback: warn for a few seconds at the start of each run.
+-- Also for a few seconds at the start of each run.
 local runStartFrame = nil
 mod:AddCallback(ModCallbacks.MC_POST_GAME_STARTED, function()
 	LogStatus()

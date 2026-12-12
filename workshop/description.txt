@@ -1,39 +1,38 @@
 [h1]More Save Slots[/h1]
-Up to [b]9 save files[/b] in the file select menu, in pages of 3. Slide between pages, add more with the [b]+[/b] tab, and earn [b]Dead God[/b] and the [b]infinity banner[/b] on every page.
+[b]Three save files for each of the 3 file slots[/b] of The Binding of Isaac: Repentance+: 9 files on one account. Version 2.0.0 works [b]without REPENTOGON[/b].
 
-[h1]REQUIRES REPENTOGON[/h1]
-More Save Slots is a [b]REPENTOGON plugin[/b], not a regular mod, so the Steam Workshop cannot install it by itself. This Workshop item is only a companion: it tells you in game if REPENTOGON or the plugin is missing.
+[h1]THE WORKSHOP CANNOT INSTALL IT[/h1]
+Subscribing is not enough: the mod is a small DLL that goes next to the game. This Workshop item is only its information page.
 
 [h2]Install[/h2]
 [olist]
-[*] Install REPENTOGON: [url=https://repentogon.com/install.html]repentogon.com/install.html[/url]
-[*] Download [b]MoreSaveSlotsInstaller.exe[/b] from [url=https://github.com/maflatv/more-save-slots/releases]GitHub[/url] and run it. It finds your REPENTOGON folders; leave them ticked and press [b]Install[/b].
-[*] Start the game with REPENTOGON.
+[*] Download [b]MoreSaveSlotsInstaller.exe[/b] from [url=https://github.com/maflatv/more-save-slots/releases/latest]GitHub[/url].
+[*] Close the game, run it, leave your game folder ticked and press [b]Install / Update[/b]. It backs up your saves first.
+[*] Start the game from Steam.
 [/olist]
-To remove it, run the installer again and press [b]Uninstall[/b].
+To remove it, run the installer again and press [b]Uninstall[/b]. Uninstalling never deletes saves.
 
 [h2]How to use[/h2]
 [list]
-[*] In the file select menu, press [b]Right on File 3[/b] to go to the next page, and [b]Left on File 1[/b] to go back. [b]LB / RB[/b] also change pages.
-[*] On the last page, Right on File 3 selects the [b]+[/b] tab. Confirm it to add 3 more files (up to 9).
-[*] Deleting a file works as usual, on the page you are looking at.
+[*] Each card of the file select menu has three tabs: [b]ORIGINAL[/b], [b]COPY 2[/b] and [b]COPY 3[/b].
+[*] Select a card and press [b]Q / E[/b] (or [b]LB / RB[/b] on a controller) to switch its file. The choice is remembered for each slot.
+[*] A new copy is an empty save: nothing is copied from your original.
 [/list]
 
 [h2]Good to know[/h2]
 [list]
-[*] Files 1-3 are your normal files (in Steam Cloud if you use it). [b]Files 4-9 are stored on this PC only[/b], never in Steam Cloud, so back them up yourself.
-[*] Files 4-9 only show up while REPENTOGON and the plugin are installed. Uninstalling never deletes them: install again and they are back.
-[*] The first time the game starts with the plugin, a backup of your saves is made in [i]Documents\My Games\Binding of Isaac Repentance+\Repentogon\more_save_slots_backup[/i].
-[*] Each file keeps its own run in progress, unlocks and mod data.
-[*] REPENTOGON cannot play Online, and Repentance+ daily runs are part of Online mode. So files 4-9 come with the six Online / daily run achievements already marked (Dedication, The Marathon, Broken Modem, Play Online, Win Online, Win Online Daily). Without them Dead God could never be reached. They are written to the save only, nothing is sent to Steam.
-[*] Works with [b]REPENTOGON 1.1.2g, 1.1.3 and 1.1.3a[/b]. If REPENTOGON updates to a version the plugin does not know, the plugin turns itself off (your game keeps working normally) until an update is released.
-[*] The FILE 4-9 labels are in English.
+[*] ORIGINAL is your normal file (in Steam Cloud if you use it). [b]The copies are stored on this PC only[/b], so back them up yourself.
+[*] Each file keeps its own unlocks and run in progress. [b]Mod save data is shared[/b] by the three files of a slot.
+[*] Works with the Steam version [b]v1.9.7.20[/b] on Windows. After a game update the mod may show a notice and turn itself off until it is updated; your original files are used meanwhile.
+[*] Controller support has not been tested with a physical controller yet. Online play with the mod installed has not been tested.
 [/list]
+
+[h2]Playing with REPENTOGON?[/h2]
+2.0.0 does not run inside REPENTOGON. Stay on [url=https://github.com/maflatv/more-save-slots/releases/tag/v1.0.1]version 1.0.1[/url], the plugin with pages of files: this item still tells you in game if that plugin is missing or out of date. If you move to 2.0.0, its installer can import your own 1.x files 4-9 (optional, your originals are not changed).
 
 [h2]Credits[/h2]
 [list]
 [*] Made by MaflaTV.
-[*] Built on [url=https://github.com/TeamREPENTOGON/REPENTOGON]REPENTOGON[/url] and libzhl (_Kilburn and the REPENTOGON team).
-[*] Menu art derived from The Binding of Isaac by Edmund McMillen and Nicalis.
+[*] The Binding of Isaac is by Edmund McMillen and Nicalis.
 [*] Source code (GPL-2.0): [url=https://github.com/maflatv/more-save-slots]github.com/maflatv/more-save-slots[/url]
 [/list]
