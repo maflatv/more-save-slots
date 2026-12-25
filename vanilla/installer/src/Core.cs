@@ -102,7 +102,7 @@ namespace MoreSaveSlotsInstaller
 
         /// <summary>Game version for the builds we know, else the raw build stamp.</summary>
         public static string VersionName(string stamp) =>
-            stamp == "6B0775BF" ? "v1.9.7.20" : stamp == "6AFE6324" ? "v1.9.7.19" : stamp ?? "?";
+            stamp == "6B2C6AB9" ? "v1.9.7.21" : stamp == "6B0775BF" ? "v1.9.7.20" : stamp == "6AFE6324" ? "v1.9.7.19" : stamp ?? "?";
 
         static string ExeStamp(string exe)
         {

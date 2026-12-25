@@ -6,7 +6,7 @@ Mod para **The Binding of Isaac: Repentance+** que da a cada una de las 3 ranura
 - El primer archivo de cada ranura (**ORIGINAL**) es el de siempre, en Steam Cloud si lo usas.
 - **COPY 2** y **COPY 3** se guardan solo en este PC, nunca en Steam Cloud.
 
-Funciona con la versión de Steam **v1.9.7.20** en Windows.
+Funciona con las versiones de Steam **v1.9.7.20** y **v1.9.7.21** en Windows.
 
 ## Instalación
 

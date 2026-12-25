@@ -25,8 +25,8 @@
 
 // Read by the installer without loading the DLL. SupportedExe: PE TimeDateStamp (hex) of each
 // isaac-ng.exe build the engine offsets below were verified on, comma separated.
-extern "C" __declspec(dllexport) const char* MoreSaveSlotsVersion = "2.0.0";
-extern "C" __declspec(dllexport) const char* MoreSaveSlotsSupportedExe = "6B0775BF";  // v1.9.7.20
+extern "C" __declspec(dllexport) const char* MoreSaveSlotsVersion = "2.0.1";
+extern "C" __declspec(dllexport) const char* MoreSaveSlotsSupportedExe = "6B0775BF,6B2C6AB9";  // v1.9.7.20, v1.9.7.21
 
 namespace {
 

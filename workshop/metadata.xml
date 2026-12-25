@@ -4,7 +4,7 @@
     <directory>more_save_slots</directory>
     <id>3843111252</id>
     <description>Three save files for each of the 3 file slots. Download the mod from GitHub: the Workshop cannot install it.</description>
-    <version>2.0.0</version>
+    <version>2.0.1</version>
     <visibility>Public</visibility>
     <tag id="Lua"/>
     <tag id="Tweaks"/>

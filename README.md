@@ -6,7 +6,7 @@ A mod for **The Binding of Isaac: Repentance+** that gives each of the 3 file sl
 - The first file of each slot (**ORIGINAL**) is your normal one, in Steam Cloud if you use it.
 - **COPY 2** and **COPY 3** are stored on this PC only, never in Steam Cloud.
 
-Works with the Steam version **v1.9.7.20** on Windows.
+Works with the Steam versions **v1.9.7.20** and **v1.9.7.21** on Windows.
 
 ## Install
 

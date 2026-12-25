@@ -23,7 +23,7 @@ To remove it, run the installer again and press [b]Uninstall[/b]. Uninstalling n
 [list]
 [*] ORIGINAL is your normal file (in Steam Cloud if you use it). [b]The copies are stored on this PC only[/b], so back them up yourself.
 [*] Each file keeps its own unlocks and run in progress. [b]Mod save data is shared[/b] by the three files of a slot.
-[*] Works with the Steam version [b]v1.9.7.20[/b] on Windows. After a game update the mod may show a notice and turn itself off until it is updated; your original files are used meanwhile.
+[*] Works with the Steam version [b]v1.9.7.21[/b] on Windows (and v1.9.7.20). After a game update the mod may show a notice and turn itself off until it is updated; your original files are used meanwhile.
 [*] Controller support has not been tested with a physical controller yet. Online play with the mod installed has not been tested.
 [/list]
 
